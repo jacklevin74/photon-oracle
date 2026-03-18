@@ -1,0 +1,9 @@
+# If building as an Anchor workspace, rename this to Cargo.toml at the project root
+# and move the current program/Cargo.toml to program/Cargo.toml (no change needed there).
+# Standard Anchor workspace layout:
+
+[workspace]
+members = [
+    "program"
+]
+resolver = "2"

@@ -1,0 +1,32 @@
+[package]
+name = "photon-oracle"
+version = "0.1.0"
+description = "PHOTON — Quantum Entropy Oracle for X1 Mainnet"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "photon_oracle"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = "0.30.1"
+
+[dev-dependencies]
+anchor-client = "0.30.1"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[profile.release.build-override]
+opt-level = 3
+incremental = false
+codegen-units = 1
